@@ -1,0 +1,111 @@
+[gd_scene format=4 uid="uid://bu26jdg78l1su"]
+
+[ext_resource type="Script" uid="uid://bx0ompmwfr50r" path="res://test_level.gd" id="1_s7ctl"]
+[ext_resource type="PackedScene" uid="uid://c0wvuem65ctyw" path="res://Scenes/enemy.tscn" id="2_g0uxb"]
+[ext_resource type="PackedScene" uid="uid://wagbxbssr1no" path="res://Scenes/mech.tscn" id="3_avkje"]
+[ext_resource type="Texture2D" uid="uid://dutmmiwvq8xv4" path="res://Assets/tiles.png" id="4_gr51b"]
+[ext_resource type="Script" uid="uid://dxybmfcl410by" path="res://Scenes/extraction_zone.gd" id="5_g0uxb"]
+[ext_resource type="PackedScene" uid="uid://cv44uo2exwgvn" path="res://Scenes/virtual_joystick.tscn" id="6_avkje"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_afpow"]
+texture = ExtResource("4_gr51b")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -16, -16, 16, -16, 16, 16)
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_1f0kj"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 5
+sources/0 = SubResource("TileSetAtlasSource_afpow")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g703s"]
+radius = 98.0816
+
+[node name="level_01" type="Node2D" unique_id=1008816181]
+script = ExtResource("1_s7ctl")
+
+[node name="Enemy" parent="." unique_id=1927886257 instance=ExtResource("2_g0uxb")]
+position = Vector2(1080, -120)
+
+[node name="Mech" parent="." unique_id=628243199 instance=ExtResource("3_avkje")]
+position = Vector2(10, 6)
+motion_mode = 1
+
+[node name="GridBackground" type="Sprite2D" parent="." unique_id=645439847]
+texture_repeat = 2
+position = Vector2(111, 4)
+texture = ExtResource("4_gr51b")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1962438414]
+z_index = -1
+tile_map_data = PackedByteArray("AAAgAPr/AAAAAAAAAAAgAPv/AAAAAAAAAAAgAPz/AAAAAAAAAAAgAP3/AAAAAAAAAAAhAP3/AAAAAAAAAAAiAP3/AAAAAAAAAAAjAP3/AAAAAAAAAAAjAPz/AAAAAAAAAAAjAPv/AAAAAAAAAAAiAPv/AAAAAAAAAAAiAPr/AAAAAAAAAAAhAPr/AAAAAAAAAAAhAPv/AAAAAAAAAAAhAPz/AAAAAAAAAAAiAPz/AAAAAAAAAAAjAPr/AAAAAAAAAAAgAPn/AAABAAAAAAAfAPn/AAABAAAAAAAfAPr/AAABAAAAAAAfAPv/AAABAAAAAAAfAPz/AAABAAAAAAAfAP3/AAABAAAAAAAfAP7/AAABAAAAAAAgAP7/AAABAAAAAAAhAP7/AAABAAAAAAAiAP7/AAABAAAAAAAjAP7/AAABAAAAAAAkAP7/AAABAAAAAAAkAP3/AAABAAAAAAAkAPz/AAABAAAAAAAkAPv/AAABAAAAAAAkAPr/AAABAAAAAAAkAPn/AAABAAAAAAAjAPn/AAABAAAAAAABAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_1f0kj")
+
+[node name="Enemy2" parent="." unique_id=493084362 instance=ExtResource("2_g0uxb")]
+position = Vector2(1276, -246)
+
+[node name="Enemy3" parent="." unique_id=1776098174 instance=ExtResource("2_g0uxb")]
+position = Vector2(1159, -351)
+
+[node name="Enemy4" parent="." unique_id=949606518 instance=ExtResource("2_g0uxb")]
+position = Vector2(1315, -413)
+
+[node name="Enemy5" parent="." unique_id=633805657 instance=ExtResource("2_g0uxb")]
+position = Vector2(979, -450)
+
+[node name="Enemy6" parent="." unique_id=1153462921 instance=ExtResource("2_g0uxb")]
+position = Vector2(815, -50)
+
+[node name="Enemy7" parent="." unique_id=1926032033 instance=ExtResource("2_g0uxb")]
+position = Vector2(699, -280)
+
+[node name="Enemy8" parent="." unique_id=475734726 instance=ExtResource("2_g0uxb")]
+position = Vector2(712, -204)
+
+[node name="Enemy9" parent="." unique_id=737150009 instance=ExtResource("2_g0uxb")]
+position = Vector2(626, -389)
+
+[node name="Enemy10" parent="." unique_id=1061196659 instance=ExtResource("2_g0uxb")]
+position = Vector2(544, -35)
+
+[node name="ExtractionZone" type="Area2D" parent="." unique_id=2018699529]
+position = Vector2(-224, 199)
+collision_layer = 0
+script = ExtResource("5_g0uxb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExtractionZone" unique_id=2040873690]
+shape = SubResource("CircleShape2D_g703s")
+
+[node name="ColorRect" type="ColorRect" parent="ExtractionZone" unique_id=339804556]
+offset_left = -77.0
+offset_top = -75.0
+offset_right = 78.0
+offset_bottom = 75.0
+color = Color(0.45490196, 1, 0.4117647, 0.23529412)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1488442816]
+
+[node name="HUD" type="Control" parent="UI" unique_id=418209271]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VirtualJoystick" parent="UI/HUD" unique_id=258993466 instance=ExtResource("6_avkje")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 1
+grow_vertical = 1

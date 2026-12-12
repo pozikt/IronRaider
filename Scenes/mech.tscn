@@ -10,7 +10,7 @@ size = Vector2(37, 46)
 collision_mask = 2
 script = ExtResource("1_7njkq")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1033750661]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1033750661]
 rotation = 1.5707964
 texture = ExtResource("2_0dh8j")
 
