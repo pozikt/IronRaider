@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ba2n4ema13e3m"]
+
+[ext_resource type="Script" uid="uid://wwn8n22cvxa4" path="res://Scenes/loot_pickup.gd" id="1_l2bqh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4h2mc"]
+radius = 19.041075
+
+[node name="LootPickup" type="Area2D" unique_id=395351620]
+collision_layer = 0
+script = ExtResource("1_l2bqh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=329633034]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.72732884, 0.95006937, 0.112302385, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=228795251]
+position = Vector2(20, 20.25)
+shape = SubResource("CircleShape2D_4h2mc")

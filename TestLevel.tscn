@@ -1,0 +1,62 @@
+[gd_scene format=4 uid="uid://bu26jdg78l1su"]
+
+[ext_resource type="PackedScene" uid="uid://c0wvuem65ctyw" path="res://Scenes/enemy.tscn" id="1_2xot7"]
+[ext_resource type="Script" uid="uid://bx0ompmwfr50r" path="res://test_level.gd" id="1_waekl"]
+[ext_resource type="PackedScene" uid="uid://wagbxbssr1no" path="res://Scenes/mech.tscn" id="2_waekl"]
+[ext_resource type="Texture2D" uid="uid://dutmmiwvq8xv4" path="res://Assets/tiles.png" id="3_mvtj7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_afpow"]
+texture = ExtResource("3_mvtj7")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -16, -16, 16, -16, 16, 16)
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_1f0kj"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 5
+sources/0 = SubResource("TileSetAtlasSource_afpow")
+
+[node name="TestLevel" type="Node2D" unique_id=1008816181]
+script = ExtResource("1_waekl")
+
+[node name="Enemy" parent="." unique_id=1927886257 instance=ExtResource("1_2xot7")]
+position = Vector2(1081, -119)
+
+[node name="Mech" parent="." unique_id=628243199 instance=ExtResource("2_waekl")]
+position = Vector2(11, 0)
+motion_mode = 1
+
+[node name="GridBackground" type="Sprite2D" parent="." unique_id=645439847]
+texture_repeat = 2
+position = Vector2(111, 4)
+texture = ExtResource("3_mvtj7")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1962438414]
+z_index = -1
+tile_map_data = PackedByteArray("AAAgAPr/AAAAAAAAAAAgAPv/AAAAAAAAAAAgAPz/AAAAAAAAAAAgAP3/AAAAAAAAAAAhAP3/AAAAAAAAAAAiAP3/AAAAAAAAAAAjAP3/AAAAAAAAAAAjAPz/AAAAAAAAAAAjAPv/AAAAAAAAAAAiAPv/AAAAAAAAAAAiAPr/AAAAAAAAAAAhAPr/AAAAAAAAAAAhAPv/AAAAAAAAAAAhAPz/AAAAAAAAAAAiAPz/AAAAAAAAAAAjAPr/AAAAAAAAAAAgAPn/AAABAAAAAAAfAPn/AAABAAAAAAAfAPr/AAABAAAAAAAfAPv/AAABAAAAAAAfAPz/AAABAAAAAAAfAP3/AAABAAAAAAAfAP7/AAABAAAAAAAgAP7/AAABAAAAAAAhAP7/AAABAAAAAAAiAP7/AAABAAAAAAAjAP7/AAABAAAAAAAkAP7/AAABAAAAAAAkAP3/AAABAAAAAAAkAPz/AAABAAAAAAAkAPv/AAABAAAAAAAkAPr/AAABAAAAAAAkAPn/AAABAAAAAAAjAPn/AAABAAAAAAABAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_1f0kj")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=933532356]
+follow_viewport_enabled = true
+
+[node name="HUD" type="Control" parent="UI" unique_id=323124953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExtractButton" type="Button" parent="UI/HUD" unique_id=1184861534]
+layout_mode = 0
+offset_right = 106.0
+offset_bottom = 31.0
+text = "ЭВАКУАЦИЯ
+"
+
+[connection signal="pressed" from="UI/HUD/ExtractButton" to="." method="_on_extract_button_pressed"]

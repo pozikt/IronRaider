@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://wagbxbssr1no"]
+
+[ext_resource type="Script" uid="uid://bqukk8bafc0yp" path="res://Scripts/mech.gd" id="1_7njkq"]
+[ext_resource type="Texture2D" uid="uid://c5q0c63g155ek" path="res://Assets/base-mech.png" id="2_0dh8j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmlie"]
+size = Vector2(37, 46)
+
+[node name="Mech" type="CharacterBody2D" unique_id=628243199 groups=["player"]]
+collision_mask = 2
+script = ExtResource("1_7njkq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1033750661]
+rotation = 1.5707964
+texture = ExtResource("2_0dh8j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356580134]
+position = Vector2(-9.5, -1)
+shape = SubResource("RectangleShape2D_mmlie")
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=386277671]
+wait_time = 0.5
+autostart = true
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=301440366]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=680771077]
+
+[node name="RayCast" type="RayCast2D" parent="." unique_id=1824845438]
+target_position = Vector2(400, 0)
+collision_mask = 2
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
